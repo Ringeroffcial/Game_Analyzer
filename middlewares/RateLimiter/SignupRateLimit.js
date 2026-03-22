@@ -1,5 +1,21 @@
 import rateLimit from "express-rate-limit";
 
+// Helper function to get client IP (handles IPv6 properly)
+const getClientIp = (req) => {
+    // Get IP from various sources
+    const ip = req.ip || 
+               req.connection?.remoteAddress || 
+               req.socket?.remoteAddress || 
+               req.headers['x-forwarded-for']?.split(',')[0];
+    
+    // Handle IPv6 localhost
+    if (ip === '::1' || ip === '::ffff:127.0.0.1') {
+        return '127.0.0.1';
+    }
+    
+    return ip || 'unknown';
+};
+
 // Signup Limiter - Stricter limits for account creation
 export const SignupLimiter = rateLimit({
     windowMs: 5 * 60 * 1000, // 5 minutes
@@ -10,16 +26,17 @@ export const SignupLimiter = rateLimit({
     },
     standardHeaders: true,
     legacyHeaders: false,
-    skipSuccessfulRequests: false, // Count successful signups too
+    skipSuccessfulRequests: false,
+    // Simplified keyGenerator to avoid IPv6 issues
     keyGenerator: (req) => {
-        // Use IP address + email to prevent abuse
-        return req.body?.email || req.ip;
+        // Use IP only (more reliable)
+        return getClientIp(req);
     }
 });
 
 // Login Limiter - Slightly more lenient
 export const LoginLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes (more generous)
+    windowMs: 15 * 60 * 1000, // 15 minutes
     max: 10, // 10 attempts per 15 minutes
     message: {
         error: "Too many login attempts",
@@ -27,10 +44,10 @@ export const LoginLimiter = rateLimit({
     },
     standardHeaders: true,
     legacyHeaders: false,
-    skipSuccessfulRequests: true, // Don't count successful logins
+    skipSuccessfulRequests: true,
     keyGenerator: (req) => {
-        // Use IP address + email for better tracking
-        return req.body?.email || req.ip;
+        // Use IP only for rate limiting
+        return getClientIp(req);
     }
 });
 
@@ -46,7 +63,7 @@ export const PasswordResetLimiter = rateLimit({
     legacyHeaders: false,
     skipSuccessfulRequests: false,
     keyGenerator: (req) => {
-        return req.body?.email || req.ip;
+        return getClientIp(req);
     }
 });
 
@@ -60,6 +77,9 @@ export const AdminLimiter = rateLimit({
     },
     standardHeaders: true,
     legacyHeaders: false,
+    keyGenerator: (req) => {
+        return getClientIp(req);
+    }
 });
 
 // General API Limiter - Default for all routes
@@ -72,6 +92,9 @@ export const GeneralLimiter = rateLimit({
     },
     standardHeaders: true,
     legacyHeaders: false,
+    keyGenerator: (req) => {
+        return getClientIp(req);
+    }
 });
 
 // Optional: Custom error handler for rate limiters
