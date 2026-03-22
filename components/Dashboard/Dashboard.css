@@ -494,6 +494,29 @@ body {
   .nav-icon {
     font-size: 24px;
   }
+  
+.Logout-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    
+}
+.this-btn{
+    padding: 10px;
+    width: 100%;
+    border: 2px solid black;
+    border-radius: 35px;
+    background-color: #1e293b;
+    font-weight:600 ;
+}
+
+.this-btn:hover{
+    color: #1e293b;
+    background-color: #fff;
+    transition: .3s ease-in-out;
+    transform: scale(1.2);
+}
 }
 
 @media (max-width: 768px) {
@@ -508,6 +531,29 @@ body {
   .stats-grid {
     grid-template-columns: 1fr;
   }
+  
+.Logout-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    
+}
+.this-btn{
+    padding: 10px;
+    width: 100%;
+    border: 2px solid black;
+    border-radius: 35px;
+    background-color: #1e293b;
+    font-weight:600 ;
+}
+
+.this-btn:hover{
+    color: #1e293b;
+    background-color: #fff;
+    transition: .3s ease-in-out;
+    transform: scale(1.2);
+}
 }
 
 /* Scrollbar */
@@ -542,4 +588,28 @@ body {
   z-index: 1000;
   animation: fadeInUp 0.3s ease;
   box-shadow: var(--shadow-lg);
+}
+
+
+.Logout-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    
+}
+.this-btn{
+    padding: 10px;
+    width: 100%;
+    border: 2px solid black;
+    border-radius: 35px;
+    background-color: #1e293b;
+    font-weight:600 ;
+}
+
+.this-btn:hover{
+    color: #1e293b;
+    background-color: #fff;
+    transition: .3s ease-in-out;
+    transform: scale(1.2);
 }
